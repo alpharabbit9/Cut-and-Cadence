@@ -1,0 +1,16 @@
+/* Decorative masks only; import deliberately. */
+.decorative-cut-lines{
+  position:absolute;inset:auto;pointer-events:none;
+  width:clamp(160px,30vw,400px);aspect-ratio:400/280;
+  background:var(--accent);
+  mask:url('/vectors/cut-lines.svg') center / contain no-repeat;
+  opacity:.16;
+}
+.decorative-stripe-pattern{
+  position:absolute;inset:0;pointer-events:none;opacity:.035;
+  background:var(--text);
+  mask-image:url('/vectors/stripe-pattern.svg');
+  mask-size:120px 120px;mask-repeat:repeat;
+}
+@media(max-width:640px){.decorative-cut-lines{opacity:.08;max-width:180px;}.decorative-stripe-pattern{display:none;}}
+@media(prefers-reduced-motion:reduce){.decorative-cut-lines,.decorative-stripe-pattern{transform:none!important;animation:none!important;}}
