@@ -81,8 +81,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  h1, h2 { text-wrap: balance; }
   button, summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   ::selection { background: var(--accent); color: var(--accent-ink); }
@@ -228,7 +227,7 @@
   }
 
   /* Hero: the copy column is as wide as the headline, the photo takes the rest. */
-  .hero { container-type: inline-size; }
+  .hero { container-type: inline-size; overflow-x: clip; }
   .hero__grid { display: grid; }
   .hero__copy { position: relative; padding: 36px 20px 32px; }
   .hero__title { position: relative; margin-top: 18px; white-space: nowrap; }
@@ -319,11 +318,11 @@
 
   /* Justified rows: each photo takes width in proportion to its shape, so DOM order is reading order. */
   .justified { display: flex; flex-wrap: wrap; gap: 32px 24px; }
-  .justified__item { flex: var(--ratio) 1 calc(var(--ratio) * 280px); max-width: 100%; }
+  .justified__item { flex: var(--ratio) 1 calc(var(--ratio) * 225px); max-width: 100%; }
   .justified__media { height: auto; aspect-ratio: 5 / 4; }
   @media (width >= 40rem) {
     .justified__media { aspect-ratio: auto; height: 300px; }
-    .justified__item { max-width: max(64%, 320px); }
+    .justified__item:only-child { max-width: 560px; }
   }
   @media (width >= 64rem) { .justified__media { height: 360px; } }
 
@@ -332,6 +331,78 @@
     padding: 16px 20px 20px; background: var(--background); color: var(--text); border-radius: 12px; overscroll-behavior: contain;
   }
   .lightbox::backdrop { background: rgba(10, 17, 15, 0.82); }
+
+  /* Booking */
+  .option, .date-tile, .time-tile {
+    position: relative; cursor: pointer; border: 1.5px solid var(--control-border); border-radius: 10px; background: var(--surface);
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+  }
+  .option__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .option { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; }
+  .option:has(:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .option:has(:checked) .text-muted { color: var(--text); }
+  .option[data-disabled] { cursor: not-allowed; border-style: dashed; background: transparent; }
+  .option[data-disabled] img { opacity: 0.5; }
+  .option:has(:focus-visible), .date-tile:has(:focus-visible), .time-tile:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .date-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; }
+  .date-tile[data-empty] { border-style: dashed; background: transparent; color: var(--text-muted); }
+  .time-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
+  .time-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px; }
+  .date-tile:has(:checked), .time-tile:has(:checked) { border-color: var(--accent); border-style: solid; background: var(--accent); color: var(--accent-ink); }
+  @media (hover: hover) {
+    .option:not([data-disabled]):hover, .date-tile:hover, .time-tile:hover { border-color: var(--accent); }
+    .date-tile:not(:has(:checked)):hover, .time-tile:not(:has(:checked)):hover, .first-slot:hover { background: var(--accent-soft); }
+  }
+  .first-slot { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--accent); border-radius: 10px; text-align: left; transition: background-color 0.18s; }
+  .empty-day { display: flex; gap: 16px; margin-top: 16px; padding: 24px 20px; border: 1.5px dashed var(--control-border); border-radius: 10px; }
+
+  .step-tab { display: flex; align-items: center; gap: 10px; min-height: 44px; border-radius: 8px; }
+  .step-dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--control-border); font-weight: 700; }
+  .step-dot--done { border-color: var(--success); background: var(--success); color: var(--background); }
+  .step-dot--current { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+
+  .status-note { display: flex; gap: 10px; margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--control-border); border-radius: 8px; background: var(--surface); }
+  .status-note--error { border: 1.5px solid var(--error); color: var(--error); font-weight: 700; }
+  .inline-action { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .ack { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--control-border); border-radius: 10px; cursor: pointer; }
+  .ack input { flex: none; width: 24px; height: 24px; margin-top: 1px; accent-color: var(--accent); }
+
+  .summary-fold { margin-top: 28px; border-block: 1px solid var(--line); }
+  .summary-fold summary { display: flex; align-items: center; gap: 12px; min-height: 56px; list-style: none; font-size: 15px; }
+  .summary-fold summary::-webkit-details-marker { display: none; }
+  .summary-fold[open] summary svg { rotate: 180deg; }
+
+  .booking-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+  @media (width < 64rem) {
+    .booking-actions { position: sticky; bottom: 0; z-index: 20; margin: 0 -20px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--background); border-top: 1px solid var(--line); }
+    html:has(.booking-actions) { scroll-padding-bottom: 96px; }
+  }
+  @media (width >= 64rem) { .booking-actions { border-top: 1px solid var(--line); padding-top: 24px; } }
+
+  .field { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 10px 14px; border: 1.5px solid var(--control-border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 16px; font-weight: 500; }
+
+  /* Owner day board: 1 minute = --min px */
+  .board { --min: 1.5px; display: grid; grid-template-columns: 52px 1fr; gap: 12px; }
+  @media (width >= 48rem) { .board { grid-template-columns: 52px repeat(3, minmax(0, 1fr)); } }
+  .board__axis { position: relative; margin-top: 47px; color: var(--text-muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .board__axis span { position: absolute; top: calc(var(--from) * var(--min)); translate: 0 -50%; }
+  .board__lane {
+    position: relative; height: calc(600 * var(--min)); border-radius: 8px;
+    background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(60 * var(--min))), var(--surface-alt);
+  }
+  .board__slot, .board__break { position: absolute; inset-inline: 4px; top: calc(var(--from) * var(--min) + 1px); height: calc(var(--mins) * var(--min) - 2px); transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .board__break { display: flex; align-items: center; padding-inline: 10px; border: 1px dashed var(--control-border); border-radius: 6px; color: var(--text-muted); font-size: 14px; }
+  .board__entry { display: block; width: 100%; height: 100%; padding: 6px 10px; overflow: hidden; border: 1.5px solid var(--control-border); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface); font-size: 14px; line-height: 1.35; text-align: left; }
+  .board__entry[data-status="moved"] { border-left-color: var(--success); }
+  .board__entry[data-status="canceled"] { border-style: dashed; background: transparent; color: var(--text-muted); text-decoration: line-through; }
+  .board__entry[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  @media (hover: hover) { .board__entry[aria-pressed="false"]:hover { border-color: var(--accent); } }
+  .board__panel { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  @media (width >= 64rem) { .board__panel { position: sticky; top: 96px; } }
+  @media (width < 64rem) { .board__panel { position: sticky; bottom: 12px; z-index: 10; box-shadow: 0 12px 32px -8px var(--image-shadow); } }
+
+  .confirm-dialog { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100vw - 40px)); height: fit-content; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+  .confirm-dialog::backdrop { background: rgba(10, 17, 15, 0.6); }
 
   .booking-dock {
     position: fixed; inset: auto 0 0; z-index: 30; padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
@@ -375,12 +446,13 @@
   }
   :root[data-motion] [data-reveal="rise"]:not([data-in]) { opacity: 0; translate: 0 18px; }
 
-  /* Images open along a diagonal cut. */
-  :root[data-motion] [data-reveal="wipe"] > * {
+  /* Photos open along a diagonal cut. The clip is on the img itself: clipping an
+     ancestor to nothing would stop the browser lazy-loading ahead of the reveal. */
+  :root[data-motion] [data-reveal="wipe"] img {
     clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%);
-    transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1), scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  :root[data-motion] [data-reveal="wipe"]:not([data-in]) > * { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); }
+  :root[data-motion] [data-reveal="wipe"]:not([data-in]) img { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); }
 
   @media (hover: hover) {
     .tilt__inner { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.3s ease-out; transform-style: preserve-3d; }
@@ -393,8 +465,17 @@
     .scene__corner { translate: 0 0 60px; }
   }
   .filter-in { animation: rise 0.3s ease-out both; }
-  .lightbox[open] { animation: dialog-in 0.18s ease-out; }
+  .step-in { animation: step-in 0.2s ease-out both; }
+  .check-draw { stroke-dasharray: 1; animation: check-draw 0.3s ease-out 0.1s both; }
+  .confirm-dialog[open], .lightbox[open] { animation: dialog-in 0.18s ease-out; }
   .hero__img { animation: photo-settle 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  @supports (animation-timeline: view()) {
+    .scroll-drift { animation: drift linear both; animation-timeline: view(); }
+    .scroll-turn { animation: turn linear both; animation-timeline: view(); }
+    .scroll-rule { view-timeline: --rule block; }
+    .scroll-rule__line { animation: draw linear both; animation-timeline: --rule; animation-range: entry 60% exit -10%; }
+  }
 
   @supports (interpolate-size: allow-keywords) {
     .faq { interpolate-size: allow-keywords; }
@@ -418,6 +499,11 @@
 }
 @keyframes word-rise { from { transform: translateY(105%) rotate(4deg); } }
 @keyframes dialog-in { from { opacity: 0; scale: 0.98; } }
+@keyframes step-in { from { opacity: 0; transform: translateX(8px); } }
+@keyframes check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drift { from { translate: 0 12px; } to { translate: 0 -12px; } }
+@keyframes turn { from { rotate: -10deg; } to { rotate: 10deg; } }
+@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes photo-settle { from { opacity: 0.01; scale: 1.025; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 
@@ -440,4 +526,8 @@
 @media (prefers-reduced-motion: reduce) {
   :root::view-transition-old(root), :root::view-transition-new(root) { animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  :root { --background: #fff; --surface: #fff; --text: #000; --text-muted: #333; --line: #bbb; --success: #000; --error: #000; }
 }

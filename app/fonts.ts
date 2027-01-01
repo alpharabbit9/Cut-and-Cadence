@@ -1,10 +1,8 @@
 import localFont from "next/font/local";
 
 export const barlow = localFont({
-  src: [
-    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700" },
-  ],
+  src: "./fonts/barlow-condensed-latin-700-normal.woff2",
+  weight: "700",
   variable: "--font-barlow",
   display: "swap",
   adjustFontFallback: "Arial",

@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Header() {
   return (
     <>
-      <p className="on-forest bg-alt px-5 py-1.5 text-center text-[13px] leading-snug text-ink print:hidden">{disclosure.strip}</p>
+      <aside aria-label="Demo notice" className="on-forest bg-alt px-5 py-1.5 text-center text-[13px] leading-snug text-ink print:hidden">{disclosure.strip}</aside>
       <header className="site-header print:hidden">
         <div className="wrap flex h-full items-center justify-between gap-3">
           <NavbarLogo />

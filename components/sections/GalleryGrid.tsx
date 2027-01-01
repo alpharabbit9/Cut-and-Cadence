@@ -51,12 +51,12 @@ export function GalleryGrid() {
       </div>
       <ul className="justified">
         {shown.map((item, position) => (
-          <li key={`${filter}-${item.id}`} className="filter-in justified__item" style={{ "--ratio": item.width / item.height } as CSSProperties}>
-            <button type="button" id={`photo-${item.id}`} className="look w-full text-left" onClick={() => open(item.id)} aria-label={`View ${item.label}: ${item.detail}`} aria-haspopup="dialog">
+          <li key={`${filter}-${item.id}`} id={item.id} className="filter-in justified__item scroll-mt-28" style={{ "--ratio": item.width / item.height } as CSSProperties}>
+            <button type="button" id={`photo-${item.id}`} className="look w-full text-left" onClick={() => open(item.id)} aria-haspopup="dialog">
               <span className="look__media justified__media">
                 <Image src={item.image} alt={item.alt} fill loading={position < 2 ? "eager" : "lazy"} sizes="(min-width: 1024px) 60vw, (min-width: 640px) 64vw, 92vw" className="object-cover" />
               </span>
-              <span className="mt-3 block font-bold">{item.label}</span>
+              <span className="mt-3 block font-bold"><span className="sr-only">View </span>{item.label}</span>
               <span className="block text-[15px] text-muted">{item.detail}</span>
             </button>
           </li>

@@ -20,7 +20,7 @@ export function Hero() {
           <p className="lead rise-load hero__lead" style={{ "--d": "0.24s" } as React.CSSProperties}>
             Precision grooming, considered styles and a studio experience that moves to your rhythm.
           </p>
-          <div data-dock-hide className="rise-load mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={{ "--d": "0.32s" } as React.CSSProperties}>
+          <div className="rise-load mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={{ "--d": "0.32s" } as React.CSSProperties}>
             <ButtonLink href="/book" arrow className="max-sm:w-full">Book a chair</ButtonLink>
             <ButtonLink href="/services" variant="quiet" className="max-sm:mx-auto">Explore services</ButtonLink>
           </div>
