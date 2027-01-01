@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Parallax } from "@/components/motion/ScrollLinked";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Faq } from "@/components/sections/Faq";
 import { ButtonLink } from "@/components/ui/Button";
@@ -20,14 +19,10 @@ export default function StudioPage() {
   return (
     <>
       <PageHead title="The studio" lead="A fictional three-chair studio, drawn up to show what a barber's own website could feel like." />
-      <section aria-labelledby="room-title" className="wrap section-y grid items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+      <section aria-labelledby="room-title" ><div className="wrap section-y grid items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
         <div data-reveal="wipe">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[10px]">
-            <Parallax className="absolute -inset-y-4 inset-x-0">
-              <div className="relative h-full">
-                <Image src="/images/studio-interior.webp" alt="Three saddle-leather barber chairs facing mirrors on a green wall" fill loading="eager" sizes="(min-width: 1024px) 980px, 130vw" className="object-cover object-[60%_50%]" />
-              </div>
-            </Parallax>
+          <div className="photo-drift relative aspect-[3/2] overflow-clip rounded-[10px]">
+            <Image src="/images/studio-interior.webp" alt="Three saddle-leather barber chairs facing mirrors on a green wall" fill loading="eager" sizes="(min-width: 1024px) 980px, 130vw" className="object-cover object-[60%_50%]" />
           </div>
         </div>
         <div>
@@ -35,13 +30,13 @@ export default function StudioPage() {
           <p className="lead mt-5">Book ahead and your chair is held for the full length of your service. Choose the barber you know, or let the calendar find the first one free.</p>
           <ButtonLink href="/book" arrow className="mt-8">Book a chair</ButtonLink>
         </div>
-      </section>
+      </div></section>
 
-      <section aria-label="Craft, detail and space" className="bg-alt">
+      <section aria-label="Craft, detail and space" data-reveal="sheet" className="sheet bg-alt">
         <ul className="wrap section-y grid gap-x-6 gap-y-10 md:grid-cols-3">
           {frames.map((frame, index) => (
             <li key={frame.title} data-reveal="wipe" className={["", "md:mt-14", "md:mt-28"][index]}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] max-md:aspect-[5/4]">
+              <div className="photo-drift relative aspect-[4/5] overflow-clip rounded-[10px] max-md:aspect-[5/4]">
                 <Image src={frame.image} alt={frame.alt} fill sizes="(min-width: 768px) 110vw, 180vw" className={`object-cover ${["object-[62%_50%]", "object-[38%_50%]", "object-[64%_50%]"][index]}`} />
               </div>
               <h2 className="h3 mt-5">{frame.title}</h2>
@@ -51,7 +46,7 @@ export default function StudioPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="hours-title" className="relative overflow-hidden">
+      <section aria-labelledby="hours-title" data-reveal="sheet" className="sheet relative overflow-clip">
         <Vector name="cadence-wave" className="bottom-0 right-0 hidden aspect-[400/160] w-[560px] opacity-[0.14] lg:block" />
         <div className="wrap section-y relative grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>

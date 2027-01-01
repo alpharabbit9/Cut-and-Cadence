@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Tilt } from "@/components/motion/Tilt";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHead } from "@/components/ui/PageHead";
@@ -26,17 +27,17 @@ export default function TeamPage() {
         <ButtonLink href="/book?barber=any" variant="outline" arrow className="mt-6">Any available barber</ButtonLink>
       </PageHead>
       {barbers.map((barber, index) => (
-        <section key={barber.id} aria-labelledby={`${barber.id}-name`} className={index % 2 ? "bg-alt" : ""}>
+        <section key={barber.id} aria-labelledby={`${barber.id}-name`} {...(index ? { "data-reveal": "sheet" } : {})} className={`${index ? "sheet" : ""} ${index % 2 ? "bg-alt" : ""}`}>
           <div className="wrap section-y grid items-center gap-8 md:grid-cols-2 lg:gap-20">
             <div data-reveal="wipe" className={index % 2 ? "md:order-2" : ""}>
-              <Tilt max={2.5}>
-                <div className="relative aspect-square overflow-hidden rounded-[12px]">
+              <Tilt max={6}>
+                <div className="photo-drift relative aspect-square overflow-clip rounded-[12px]">
                   <Image src={barber.image} alt={barber.imageAlt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 1360px) 590px, (min-width: 768px) 46vw, 92vw" className="object-cover" />
                 </div>
               </Tilt>
             </div>
             <div>
-              <h2 id={`${barber.id}-name`} className="h2 !text-[clamp(56px,7vw,104px)] !leading-[0.9]">{barber.name}</h2>
+              <SplitHeading id={`${barber.id}-name`} text={barber.name} className="h2 !text-[clamp(56px,7vw,104px)] !leading-[0.9]" />
               <p className="mt-3 text-lg font-bold text-accent">{barber.role}</p>
               <p className="lead mt-3 max-w-[40ch]">{barber.bio}</p>
               <ul aria-label={`Sample working days for ${barber.name}`} className="mt-6 flex flex-wrap gap-1.5">

@@ -23,9 +23,9 @@ function Meta({ service }: { service: Service }) {
 /** Photo-led card for the homepage. */
 export function ServiceCard({ service }: { service: Service }) {
   return (
-    <Tilt className="h-full">
+    <Tilt max={7} className="h-full">
       <Link href={`/book?service=${service.id}`} className="service-card on-forest">
-        <span className="service-card__media">
+        <span className="service-card__media photo-drift">
           <Image src={service.image} alt="" fill sizes={sizes} className="object-cover" />
         </span>
         <span aria-hidden="true" className="card-arrow absolute right-5 top-5"><ArrowUpRight size={20} strokeWidth={2} /></span>
@@ -45,8 +45,8 @@ export function ServiceCard({ service }: { service: Service }) {
 export function ServiceMenuCard({ service }: { service: Service }) {
   const names = service.eligibleBarberIds.map((id) => getBarber(id)?.name).join(", ");
   return (
-    <Link href={`/book?service=${service.id}`} className="menu-card">
-      <span className="relative block aspect-[5/4] overflow-hidden rounded-t-[11px]">
+    <Tilt max={4} className="h-full"><Link href={`/book?service=${service.id}`} className="menu-card">
+      <span className="relative block aspect-[5/4] overflow-clip rounded-t-[11px]">
         <Image src={service.image} alt={service.imageAlt} fill sizes={sizes} className="object-cover" />
       </span>
       <span className="flex flex-1 flex-col p-5 lg:p-6">
@@ -64,6 +64,6 @@ export function ServiceMenuCard({ service }: { service: Service }) {
         <span className="mt-auto flex border-t border-line pt-4"><Meta service={service} /></span>
         <span className="sr-only">Book this service</span>
       </span>
-    </Link>
+    </Link></Tilt>
   );
 }

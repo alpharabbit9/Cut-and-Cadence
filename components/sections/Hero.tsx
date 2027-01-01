@@ -26,7 +26,7 @@ export function Hero() {
           </div>
           <p className="hero__lead mt-7 text-[13px] leading-snug text-muted">London-inspired portfolio concept · Sample services and prices</p>
         </div>
-        <Tilt max={1.6} className="hero__frame">
+        <Tilt max={2.5} className="hero__frame">
           <picture>
             <source media="(min-width: 768px)" srcSet={desktop} sizes="(min-width: 1024px) 78vw, 75vw" />
             <source srcSet={mobile} sizes="100vw" />

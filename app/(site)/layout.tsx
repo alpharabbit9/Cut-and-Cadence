@@ -10,7 +10,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     <>
       <SmoothScroll />
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+      <main id="main" tabIndex={-1} className="site-main outline-none">{children}</main>
       <Footer />
       <BookingDock />
       <RevealObserver />

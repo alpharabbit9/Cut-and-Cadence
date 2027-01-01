@@ -9,7 +9,7 @@ import { FooterLogo } from "./Brand";
 /** The booking page passes `compact`, since a booking CTA there would lead nowhere new. */
 export function Footer({ compact = false }: { compact?: boolean }) {
   return (
-    <footer className="on-forest relative overflow-hidden border-t border-line bg-canvas text-ink print:hidden">
+    <footer data-reveal="sheet" className="sheet on-forest relative overflow-clip bg-canvas text-ink print:hidden">
       <Vector name="cut-lines" className="-right-10 top-0 hidden aspect-[400/280] w-[520px] bg-accent opacity-20 md:block" />
       <div className="wrap relative section-y">
         {!compact && (

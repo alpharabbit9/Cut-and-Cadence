@@ -23,9 +23,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHead title="Services" lead="The price and time on each card are what you will see in the booking demo. All of them are sample values." />
-      <section aria-label="Service menu" className="wrap section-y !pt-10 lg:!pt-14"><ServiceMenu /></section>
+      <section aria-label="Service menu" ><div className="wrap section-y !pt-10 lg:!pt-14"><ServiceMenu /></div></section>
 
-      <section aria-labelledby="guide-title" className="relative overflow-hidden bg-alt">
+      <section aria-labelledby="guide-title" data-reveal="sheet" className="sheet relative overflow-clip bg-alt">
         <Vector name="comb-lines" className="-bottom-6 -left-10 hidden aspect-[320/150] w-[460px] opacity-[0.16] lg:block" />
         <div className="wrap section-y relative grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
           <div>
@@ -51,7 +51,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section aria-labelledby="terms-title" className="wrap section-y">
+      <section aria-labelledby="terms-title" data-reveal="sheet" className="sheet"><div className="wrap section-y">
         <SplitHeading id="terms-title" text="Before you confirm." className="h2" />
         <dl className="mt-8 grid gap-8 md:grid-cols-3 lg:gap-12">
           {[
@@ -65,7 +65,7 @@ export default function ServicesPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </div></section>
     </>
   );
 }

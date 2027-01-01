@@ -7,14 +7,14 @@ import { barbers } from "@/lib/data/barbers";
 
 export function TeamPreview() {
   return (
-    <section aria-labelledby="team-title" className="bg-alt">
+    <section aria-labelledby="team-title" data-reveal="sheet" className="sheet bg-alt">
       <div className="wrap section-y">
         <SectionHead id="team-title" title="Meet the hands behind the craft." link={{ href: "/team", label: "See every profile" }} />
         <ul className="grid gap-x-5 gap-y-10 md:grid-cols-3 lg:gap-x-6">
           {barbers.map((barber, index) => (
-            <li key={barber.id} data-reveal="rise" style={{ "--d": `${index * 0.08}s` } as CSSProperties} className="team-card">
-              <Tilt max={2.5}>
-                <div className="team-card__media">
+            <li key={barber.id} data-reveal="card" style={{ "--d": `${index * 0.1}s` } as CSSProperties} className="team-card">
+              <Tilt max={6}>
+                <div className="team-card__media photo-drift">
                   <Image src={barber.image} alt={barber.imageAlt} fill sizes="(min-width: 768px) 32vw, 92vw" className="object-cover" />
                 </div>
               </Tilt>

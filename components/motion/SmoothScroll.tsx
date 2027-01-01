@@ -11,7 +11,7 @@ export function SmoothScroll() {
   return (
     <ReactLenis
       root
-      options={{ autoRaf: true, lerp: 0.12, anchors: { offset: -96 }, smoothWheel: true, syncTouch: false, smoothKeyboard: false, stopInertiaOnNavigate: true, allowNestedScroll: true }}
+      options={{ autoRaf: true, lerp: 0.12, anchors: { offset: -104 }, smoothWheel: true, syncTouch: false, smoothKeyboard: false, stopInertiaOnNavigate: true, allowNestedScroll: true }}
     />
   );
 }
