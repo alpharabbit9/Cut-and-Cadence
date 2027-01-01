@@ -4,6 +4,8 @@
 
 A website for a modern barber studio, with a working sample booking journey. Visitors can compare services and prices, choose a barber, find a time that fits and review the appointment before confirming.
 
+**[View the live site](https://cut-and-cadence.vercel.app)**
+
 > **This is a fictional portfolio concept.** The shop, barbers, prices and availability are invented, and the photos are AI-generated. Nothing is really booked, no payment is taken, and the site never asks for personal details.
 
 Built with Next.js, React, TypeScript, Tailwind CSS and React Three Fiber.
@@ -156,7 +158,7 @@ GitHub Actions runs all of these checks on every push to `main` and on pull requ
 
 ## Deploy
 
-Import the repository at [vercel.com/new](https://vercel.com/new) and keep the default settings. Every page is marked `noindex` so search engines do not list a fictional shop. Keep that setting while the content is fictional.
+The live site runs on Vercel. To deploy your own copy, import the repository at [vercel.com/new](https://vercel.com/new) and keep the default settings. Every page is marked `noindex` so search engines do not list a fictional shop. Keep that setting while the content is fictional.
 
 ## Credits and licence
 
