@@ -14,9 +14,9 @@ Built with Next.js, React, TypeScript, Tailwind CSS and React Three Fiber.
 
 ## Watch the demo
 
-[![Short moving preview of the demo video](docs/demo-video/preview.gif)](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-small.mp4)
+[![Short moving preview of the demo video](docs/demo-video/preview.gif)](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-720p.mp4)
 
-**[Watch the full video with sound](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-small.mp4)** (91 seconds, 8 MB)
+**[Watch the full video with sound](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-720p.mp4)** (85 seconds, 9 MB)
 
 It walks through every page, both themes, a complete sample booking, the owner's day view and the phone layout.
 
