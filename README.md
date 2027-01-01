@@ -6,7 +6,7 @@ A website for a modern barber studio, with a working sample booking journey. Vis
 
 > **This is a fictional portfolio concept.** The shop, barbers, prices and availability are invented, and the photos are AI-generated. Nothing is really booked, no payment is taken, and the site never asks for personal details.
 
-Built with Next.js, React, TypeScript and Tailwind CSS.
+Built with Next.js, React, TypeScript, Tailwind CSS and React Three Fiber.
 
 **Contents:** [What the site does](#what-the-site-does) · [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Try the demo](#try-the-demo) · [Adapt it](#adapt-it) · [Testing](#testing) · [Deploy](#deploy)
 
@@ -28,6 +28,7 @@ Details worth noticing:
 
 - **Times that make sense.** The sample calendar accounts for service length, clean-down time, lunch breaks, barber shifts, closing time and UK clock changes.
 - **Help on full days.** If a day has no free times, the booking page suggests other ways forward.
+- **A 3D tool scene.** On larger screens, a clipper, comb and barber pole turn as you scroll through the booking steps. Phones and visitors who prefer reduced motion see a photo instead.
 - **Light and dark themes.** The new theme opens in a circle from the bottom-left corner, and your choice is remembered.
 - **Accessibility.** Keyboard navigation, visible focus and reduced-motion support are built in, with automated accessibility checks.
 
@@ -38,6 +39,10 @@ Details worth noticing:
 | Light | Dark |
 |---|---|
 | ![Homepage in the light theme](docs/screenshots/home-light.jpg) | ![Homepage in the dark theme](docs/screenshots/home-dark.jpg) |
+
+### 3D tool scene
+
+![Homepage booking section with a 3D clipper, comb and barber pole on a turntable](docs/screenshots/booking-3d.jpg)
 
 ### Booking journey
 
