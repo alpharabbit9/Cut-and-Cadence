@@ -21,6 +21,7 @@ async function shoot(route, width, theme) {
     await page.evaluate((top) => window.scrollTo(0, top), y);
     await page.waitForTimeout(90);
   }
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete || !i.offsetParent), null, { timeout: 15000 }).catch(() => problems.push("images still pending"));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(700);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

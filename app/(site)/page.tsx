@@ -1,4 +1,23 @@
-import { SplitHeading } from "@/components/motion/SplitHeading";
+import { BookingSteps } from "@/components/sections/BookingSteps";
+import { Faq } from "@/components/sections/Faq";
+import { Hero } from "@/components/sections/Hero";
+import { LookbookPreview } from "@/components/sections/LookbookPreview";
+import { ProcessStrip } from "@/components/sections/ProcessStrip";
+import { ServicePreview } from "@/components/sections/ServicePreview";
+import { StudioFeature } from "@/components/sections/StudioFeature";
+import { TeamPreview } from "@/components/sections/TeamPreview";
+
 export default function HomePage() {
-  return <div className="wrap section-y min-h-[120vh]"><SplitHeading as="h1" trigger="load" text="The cut. The cadence." className="display" /></div>;
+  return (
+    <>
+      <Hero />
+      <ProcessStrip />
+      <ServicePreview />
+      <TeamPreview />
+      <LookbookPreview />
+      <BookingSteps />
+      <StudioFeature />
+      <Faq />
+    </>
+  );
 }

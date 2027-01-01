@@ -1,4 +1,4 @@
-export type Interval = { start: string; end: string };
+import type { Interval } from "@/lib/booking/types";
 
 /** Shop opening hours in UK local time, keyed by weekday (0 = Sunday). */
 export const shopHours: Record<number, Interval | null> = {

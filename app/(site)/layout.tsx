@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BookingDock } from "@/components/layout/BookingDock";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/motion/RevealObserver";
@@ -11,6 +12,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
+      <BookingDock />
       <RevealObserver />
     </>
   );
