@@ -153,10 +153,10 @@ GitHub Actions runs all of these checks on every push to `main` and on pull requ
 
 Import the repository at [vercel.com/new](https://vercel.com/new) and keep the default settings. Every page is marked `noindex` so search engines do not list a fictional shop. Keep that setting while the content is fictional.
 
-## More about the project
+## Credits and licence
 
-- [Product requirements](PRD.md), [design](design.md), [motion](motion.md) and [architecture](architecture.md)
-- [Build phases](phases.md) and [progress log](PROGRESS.md)
-- [Image, font and icon sources](asset-licenses.md)
+- Photos are AI-generated for this concept. The logo and illustrations are original.
+- Icons are from [Lucide](https://lucide.dev/) (ISC licence).
+- The fonts, Barlow Condensed and Manrope, are covered by the SIL Open Font License.
 
-No open-source licence has been added to this repository. The fonts, Barlow Condensed and Manrope, are covered by the SIL Open Font License.
+No open-source licence has been added to this repository.
