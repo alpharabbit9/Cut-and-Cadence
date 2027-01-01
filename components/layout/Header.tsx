@@ -1,0 +1,29 @@
+import { disclosure } from "@/lib/data/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { NavbarLogo } from "./Brand";
+import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
+
+export function Header() {
+  return (
+    <>
+      <p className="on-forest bg-alt px-5 py-1.5 text-center text-[13px] leading-snug text-ink print:hidden">{disclosure.strip}</p>
+      <header className="site-header print:hidden">
+        <div className="wrap flex h-full items-center justify-between gap-3">
+          <NavbarLogo />
+          <nav aria-label="Main" className="hidden lg:block">
+            <NavLinks />
+          </nav>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <ThemeToggle />
+            <ButtonLink href="/book" className="btn--header max-[374px]:hidden">
+              Book<span className="hidden sm:inline"> a chair</span>
+            </ButtonLink>
+            <MobileMenu />
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}

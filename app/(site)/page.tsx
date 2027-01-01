@@ -1,7 +1,4 @@
+import { SplitHeading } from "@/components/motion/SplitHeading";
 export default function HomePage() {
-  return (
-    <main>
-      <h1 className="font-display text-7xl font-bold uppercase">The cut. The cadence.</h1>
-    </main>
-  );
+  return <div className="wrap section-y min-h-[120vh]"><SplitHeading as="h1" trigger="load" text="The cut. The cadence." className="display" /></div>;
 }
