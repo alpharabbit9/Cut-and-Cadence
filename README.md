@@ -10,7 +10,15 @@ A website for a modern barber studio, with a working sample booking journey. Vis
 
 Built with Next.js, React, TypeScript, Tailwind CSS and React Three Fiber.
 
-**Contents:** [What the site does](#what-the-site-does) · [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Try the demo](#try-the-demo) · [Adapt it](#adapt-it) · [Testing](#testing) · [Deploy](#deploy)
+**Contents:** [Watch the demo](#watch-the-demo) · [What the site does](#what-the-site-does) · [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Try the demo](#try-the-demo) · [Adapt it](#adapt-it) · [Testing](#testing) · [Deploy](#deploy)
+
+## Watch the demo
+
+[![Short moving preview of the demo video](docs/demo-video/preview.gif)](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-small.mp4)
+
+**[Watch the full video with sound](https://cdn.jsdelivr.net/gh/alpharabbit9/Cut-and-Cadence@main/docs/demo-video/cut-and-cadence-demo-small.mp4)** (91 seconds, 8 MB)
+
+It walks through every page, both themes, a complete sample booking, the owner's day view and the phone layout.
 
 ## What the site does
 
@@ -163,6 +171,7 @@ The live site runs on Vercel. To deploy your own copy, import the repository at 
 ## Credits and licence
 
 - Photos are AI-generated for this concept. The logo and illustrations are original.
+- The demo video's music and sound effects are original. Its piano notes use samples from Salamander Grand Piano by Alexander Holm (CC BY 3.0).
 - Icons are from [Lucide](https://lucide.dev/) (ISC licence).
 - The fonts, Barlow Condensed and Manrope, are covered by the SIL Open Font License.
 
